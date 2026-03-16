@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Medium.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-SemiBold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Bold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-ExtraBold.woff') format('woff');
+}
+
+@layer base {
+  :root {
+    --kakao-yellow: #FEE500;
+    --kakao-brown: #3C1E1E;
+    --text-main: #191919;
+    --text-sub: #333333;
+    --text-tertiary: #666666;
+    --bg-base: #FFFFFF;
+    --bg-gray: #F9F9F9;
+    --bg-section: #FAFAFA;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-sans text-gray-900 bg-white overflow-x-hidden leading-[1.5];
+    color: var(--text-main);
+    background-color: var(--bg-base);
+  }
+}
+
+@layer components {
+  .btn-hero {
+    @apply bg-kakao-brown text-kakao-yellow h-14 px-8 rounded-full text-lg font-bold inline-flex items-center justify-center transition-all duration-200 shadow-hero-btn;
+  }
+  .btn-hero:hover {
+    @apply bg-[#2A1515] -translate-y-0.5;
+  }
+
+  .simulation-card {
+    @apply bg-white rounded-3xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)] border border-white/80 backdrop-blur-md;
+  }
+
+  .rate-card {
+    @apply bg-white rounded-3xl p-8 border border-gray-300 transition-all duration-300 relative overflow-hidden flex flex-col;
+  }
+  .rate-card:hover {
+    @apply -translate-y-2 shadow-card-hover border-gray-300;
+  }
+  .rate-card.best {
+    @apply bg-gradient-to-br from-white to-[#FFFDE0] border-2 border-kakao-yellow shadow-best-card;
+  }
+  .rate-card.best:hover {
+    @apply shadow-best-card-hover tracking-tight;
+    transform: translateY(-8px) scale(1.01);
+  }
+
+  .highlight-text {
+    background: linear-gradient(180deg, transparent 65%, #FEE500 65%, #FEE500 90%, transparent 90%);
+  }
+  
+  .safe-area-padding {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* SVG Gauges */
+  .circular-chart {
+    display: block;
+    margin: 10px auto;
+    max-width: 100%;
+    max-height: 250px;
+  }
+
+  .circle-bg {
+    fill: none;
+    stroke: #eee;
+    stroke-width: 2.8;
+  }
+
+  .circle {
+    fill: none;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke: #3C1E1E;
+    transition: stroke-dasharray 1.5s ease-in-out;
+  }
+
+  .animate-progress {
+    animation: progress 2s ease-out forwards;
+  }
+
+  @keyframes progress {
+    0% {
+      stroke-dasharray: 0 100;
+    }
+  }
+
+  /* Rates & Trust Specific */
+  .gauge-aura {
+    @apply transition-all duration-700;
+  }
+  .gauge-wrapper:hover .gauge-aura {
+    @apply opacity-60 scale-110;
+  }
+
+  .gauge-text-container {
+    @apply absolute inset-0 flex flex-col items-center justify-center text-center;
+  }
+
+  .icon-fill-sub { fill: #f5f5f5; }
+  .icon-fill-point { fill: #FEE500; }
+  .icon-stroke { stroke: #3C1E1E; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+  .info-box {
+    @apply mt-6 bg-white rounded-2xl p-5 border border-gray-100 transition-all duration-300;
+  }
+  .gauge-wrapper:hover .info-box {
+    @apply shadow-lg border-kakao-yellow/30 -translate-y-1;
+  }
+
+  /* TrustSection Timer & Gauge */
+  .gauge-fill {
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    width: var(--data-width);
+  }
+
+  .timer-circle {
+    @apply relative w-32 h-32 mx-auto flex items-center justify-center;
+  }
+  .timer-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 4;
+  }
+  .timer-progress {
+    fill: none;
+    stroke: #FEE500;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    animation: countdown 180s linear forwards;
+  }
+  .timer-text {
+    @apply absolute text-xl text-white;
+  }
+
+  @keyframes countdown {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: 283; }
+  }
+
+  /* Animations */
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Badge Unified Style */
+  .unified-badge {
+    @apply bg-kakao-brown text-kakao-yellow text-[13px] font-bold px-3 py-1.5 rounded-full flex items-center gap-2 shadow-md uppercase tracking-tight;
+  }
+  .live-dot {
+    @apply w-2 h-2 rounded-full bg-kakao-yellow animate-pulse;
+  }
+
+  /* Chat Animations */
+  .chat-message {
+    @apply opacity-0 transition-all duration-500;
+  }
+  .chat-message.scale-up {
+    animation: msg-scale 0.5s ease-out forwards;
+  }
+  .chat-message.slide-in-left {
+    animation: msg-slide 0.5s ease-out forwards;
+  }
+  @keyframes msg-scale {
+    from { opacity: 0; transform: scale(0.8) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes msg-slide {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Delay Classes */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-700 { animation-delay: 700ms; }
+  .delay-1000 { animation-delay: 1000ms; }
+}
